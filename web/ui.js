@@ -243,7 +243,10 @@ function draw() {
   }
   $("rows").innerHTML = html + (!p ? '<p class="empty">No checks to display.</p>' : "");
 }
+let refreshing = false;
 async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
   try {
     const response = await fetch("/api/runs", { cache: "no-store" });
     if (!response.ok) throw Error();
@@ -258,6 +261,8 @@ async function refresh() {
   } catch {
     $("sync").classList.add("off");
     $("sync").textContent = "Disconnected";
+  } finally {
+    refreshing = false;
   }
 }
 $("history").onchange = (e) => {
@@ -283,9 +288,9 @@ $("rows").onclick = (e) => {
     if (innerWidth < 880) $("detail").scrollIntoView({ behavior: "smooth" });
   }
 };
-$("reload").onclick = () => {
+$("reload").onclick = async () => {
   last = "";
-  refresh();
+  await refresh();
 };
-refresh();
+await refresh();
 setInterval(refresh, 3500);
