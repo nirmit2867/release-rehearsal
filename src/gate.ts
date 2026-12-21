@@ -36,6 +36,14 @@ export function gateFor(checks: Check[], revision: string) {
   return { status: latest.conclusion === "success" ? "passed" : "blocked", url: latest.details_url };
 }
 
+export function combinedGate(checks: Check[], sha: string): "passed"|"pending"|"blocked" {
+  const sonar = gateFor(checks, sha);
+  const ci = checks.filter(c => c.head_sha === sha && c.name === "test"
+    && c.app?.id === 15368 && c.app.slug === "github-actions").sort((a,b) => b.id - a.id)[0];
+  if (sonar.status === "blocked" || (ci?.status === "completed" && ci.conclusion !== "success")) return "blocked";
+  return sonar.status === "passed" && ci?.status === "completed" ? "passed" : "pending";
+}
+
 // Explicit read-only command. The routine local rehearsal never contacts GitHub.
 export function review(runDir: string, repository: string, revision: string) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository) || !/^[a-f0-9]{40}$/.test(revision)) {
@@ -60,5 +68,6 @@ export function review(runDir: string, repository: string, revision: string) {
   const path = "repos/" + repository + "/commits/" + revision + "/check-runs?per_page=100";
   const response = JSON.parse(execFileSync(executable("gh"), ["api", path], {encoding: "utf8", timeout: 30_000, windowsHide: true}));
   const gate = gateFor(response.check_runs, revision);
-  return { revision, repository, ...gate, readyForHumanReview: gate.status === "passed" };
+  const status = combinedGate(response.check_runs, revision);
+  return { revision, repository, ...gate, status, readyForHumanReview: status === "passed" };
 }

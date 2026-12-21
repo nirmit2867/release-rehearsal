@@ -13,9 +13,9 @@ export function renderReport(folder: string) {
   const resumed = history.find(entry => entry.event === "resume");
   const verified = result.after?.ok;
   const message = result.before.ok ? "No packaging change needed" :
-    verified ? "The missing export now loads" : "The consumer is still blocked";
+    verified ? "The repaired package passed a clean install" : "The consumer is still blocked";
   const next = gate?.readyForHumanReview ? "Review the change on the checked commit." :
-    verified ? "Review the proposed manifest. SonarQube clearance is required before merge." :
+    verified ? "Review the proposed manifest. CI and SonarQube clearance is required before merge." :
     result.before.ok ? "Confirm the quality gate on this release." : "Investigate the consumer failure before release.";
   const time = (s: string) => escapeHtml(s.slice(11,19));
   const rows = history.filter(entry => entry.event !== "checkpoint" || entry.next?.length)
@@ -45,7 +45,7 @@ footer{margin-top:28px}nav a{margin-right:16px}@media(max-width:620px){.grid{gri
 <article><small>After review</small><h2>${result.before.ok ? "No retest needed" : verified ? "Clean install passed" : "No verified repair"}</h2>
 <code>${escapeHtml(result.after?.detail ?? "No change applied")}</code><p>${result.after ? escapeHtml(result.after.files.join(" · ")) : ""}</p>
 ${result.after ? '<a href="package.json">Proposed manifest</a> · <a href="after.json">Retest</a>' : ""}</article></div>
-<p><span class="tag ${gate?.readyForHumanReview ? "pass" : ""}">SonarQube · ${escapeHtml(gate?.status ?? "pending")}</span>
+<p><span class="tag ${gate?.readyForHumanReview ? "pass" : ""}">CI and SonarQube · ${escapeHtml(gate?.status ?? "pending")}</span>
 ${gate ? '<a href="gate.json">Commit evidence</a>' : "Local run only"}</p>
 <h2>Run history · UTC</h2>
 ${resumed ? "<p>Recovered at " + time(resumed.at) + " · next step " + escapeHtml(resumed.next) + "</p>" : ""}

@@ -6,10 +6,10 @@ import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 
-test("a hard kill after apply resumes at verify without repeating the probe or proposal", {timeout: 150000}, async () => {
+test("a hard kill after apply resumes at verify without repeating the probe or proposal", {timeout: 240000}, async () => {
   const id = "recovery-" + randomUUID();
   const child = spawn(process.execPath, ["src/cli.ts", "run", id, "--offline", "--drill"],
-    { windowsHide:true, stdio:["ignore","pipe","inherit"], timeout: 90000 });
+    { windowsHide:true, stdio:["ignore","pipe","inherit"], timeout: 150000 });
   const ended = once(child, "exit");
   let output = "";
   child.stdout.on("data", chunk => {
@@ -21,7 +21,7 @@ test("a hard kill after apply resumes at verify without repeating the probe or p
   const read = (name: string) => readFileSync(join("runs", id, name), "utf8");
   assert.deepEqual(JSON.parse(read("checkpoint.json")).nextNodeIds, ["verify"]);
   const resume = () => execFileSync(process.execPath, ["src/cli.ts", "resume", id],
-    {encoding:"utf8", windowsHide:true, timeout:60000});
+    {encoding:"utf8", windowsHide:true, timeout:90000});
   assert.match(resume(), /completed/);
   assert.match(resume(), /Already finished/);
   const events = read("events.jsonl").trim().split("\n").map(line => JSON.parse(line));

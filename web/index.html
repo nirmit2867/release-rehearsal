@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Release Rehearsal · Night shift</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><svg><use href="/icons.svg#layers" /></svg>Release Rehearsal</a
+        >
+        <a
+          class="repo"
+          href="https://github.com/nirmit2867/release-rehearsal"
+          target="_blank"
+          rel="noreferrer"
+          >nirmit2867 / release-rehearsal <svg><use href="/icons.svg#external" /></svg
+        ></a>
+        <span id="sync" role="status">Connecting</span>
+        <button id="reload" title="Refresh now" aria-label="Refresh now">
+          <svg><use href="/icons.svg#refresh" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="top">
+        <label
+          ><svg><use href="/icons.svg#clock" /></svg
+          ><select id="history" aria-label="Shift or individual run"></select
+        ></label>
+        <div id="links"></div>
+      </div>
+      <section id="hero"></section>
+      <div id="stats"></div>
+      <div class="columns">
+        <section class="panel" id="jobs">
+          <div class="tabs">
+            <nav id="tabs">
+              <button data-tab="checks">Checks</button><button data-tab="activity">Activity</button
+              ><button data-tab="evidence">Evidence</button>
+            </nav>
+            <select id="filter" aria-label="Filter checks">
+              <option value="">All outcomes</option>
+              <option>Verified</option>
+              <option>Blocked</option>
+              <option>Healthy</option>
+              <option>Failed</option>
+              <option>Running</option>
+            </select>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <aside class="panel" id="detail"></aside>
+      </div>
+      <footer>Release Rehearsal &nbsp; / &nbsp; Tirion × Omega <span>All times in UTC</span></footer>
+    </main>
+  </body>
+</html>

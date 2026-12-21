@@ -1,6 +1,30 @@
 # Release Rehearsal
 
-Shift Clock’s source tests pass even when its documented npm subpath fails for consumers. Release Rehearsal tests the actual tarball, asks two Omega agents to diagnose and repair one class of packaging mistake, then installs the result in a second clean directory. A human reviews the proposed change. The tool has no publish or merge command.
+Shift Clock’s source tests pass even when its documented npm subpath fails for consumers. Release Rehearsal tests the actual tarball, asks two Omega agents to diagnose and repair a packaging mistake, then installs the result in a second clean directory. A human reviews the proposed change. It never publishes to npm or merges branches.
+
+## See it in three commands
+
+After installing dependencies with `npm.cmd ci --ignore-scripts` on Node 24, run the following in PowerShell. Use a fresh shift name each time.
+
+```powershell
+npm.cmd run check
+npm.cmd run shift -- seven-cases --offline --suite --drill
+npm.cmd run dashboard
+```
+
+Open [the local dashboard](http://127.0.0.1:4173/?run=seven-cases). The suite runs seven real npm pack and clean-install probes with scripted model responses. The optional drill kills each worker after the proposed change is checked. Omega resumes from the durable checkpoint. Select a row to inspect the package contents, recovery timeline and evidence. The UI refreshes every 3.5 seconds.
+
+| Scenario | Expected decision |
+| --- | --- |
+| Missing compiled JS | Include the compiled format module |
+| Wrong export | Redirect the mistyped subpath to the existing file |
+| Missing declarations | Include the declaration and verify TypeScript resolution |
+| Missing stylesheet | Include and read the CSS through its public subpath |
+| Incorrect behavior | Block the change when consumer assertions fail |
+| Ambiguous manifest | Block a repair that needs more than one edit |
+| Healthy | Leave the tarball unchanged |
+
+All variants are created in memory from the Shift Clock sample. The tracked sample keeps its original packaging bug for repeatable demonstrations. The suite is offline and restricted to this sample.
 
 ## First run on Windows
 
@@ -54,18 +78,33 @@ npm.cmd run shift -- preview --offline
 Get-Content .\runs\preview\morning.md
 ```
 
-The preview runs one offline pass. For the seven-hour live schedule use `npm.cmd run shift -- night01` after checking provider access and cost. Leave the machine powered, connected and awake. The scheduler starts 29 independent checks at 15-minute intervals including both endpoints, with up to two model calls per pass. Three consecutive failed workers stop the schedule. The run ledger retains each attempt, and the handover groups repeated outcomes. A worker can resume by its own ID. An interrupted shift requires a new uninterrupted window for the hackathon.
+The preview runs one offline pass. For a bounded live test, authenticate Tirion and GitHub CLI, then run `npm.cmd run shift -- quick-live --short --drill`. It runs two scheduled checks with at most three application-level Tirion calls. This drill interrupts the first worker after the proposal and verifies that the second check can reuse the evidence. The live scheduler defaults to Gemini 3.5 Flash-Lite. Set `RR_MODEL` before creating the shift to choose a different Gemini model. This setting leaves the Tirion profile unchanged.
+
+### Full shift
+
+Only start the seven-hour run once access, cost and machine power settings are confirmed. `npm.cmd run shift -- night01` schedules 29 checks including both endpoints, every 15 minutes. Leave the machine awake, connected and powered. Late slots are skipped, never backfilled with invented timestamps. An interrupted supervisor can restart with `npm.cmd run shift -- night01 --resume`. The saved schedule keeps its original start and missed slots remain visible. A resumed schedule cannot establish continuous uptime by itself.
+
+- The scheduler reuses a verified or conclusive result for an unchanged fingerprint, then rechecks the draft PR and exact commit. It keeps a ten-call budget on live shifts. Each charge is written before invoking Tirion. The counter measures CLI calls, and a provider or CLI can retry network requests internally. Daily quota signals suppress further model calls in that shift.
+- A crashed worker gets one restart from its Omega checkpoint. The scheduler saves state before launching it. A failed or unavailable remote gate never authorizes review.
+- The default checks use the existing draft PR. Only the explicit `--publish` option can push a repair branch and create a draft on the configured original repository. A clean main checkout and a verified live sample are required. Existing drafts are reused. The offline suite never creates a remote branch.
+- Each shift produces `morning.html`, `morning.md`, `shift.jsonl` and an allowlisted `evidence.json`. The evidence export includes fingerprints, Git revisions, exact PR checks, timing and request counts. Review it before sharing. Keep private journals and raw provider output out of submissions.
+
+### Tests and quality
+
+Run `npm.cmd run coverage` for Node tests and LCOV. After the seven-case demo, use `npm.cmd run test:ui` with Chrome installed. Set `BROWSER_CHANNEL=msedge` for Edge and `TEST_SHIFT` to change the suite ID. The browser tests inspect four viewport sizes, filters, drill-downs and report routes. The dashboard is a read-only loopback server.
+
+GitHub Actions reports Node coverage in the job summary. SonarQube Cloud uses Automatic Analysis by default, so this coverage does not appear in Sonar. To migrate later, disable Automatic Analysis, provision the GitHub Actions secret `SONAR_TOKEN` for this repository and set the Actions variable `SONAR_CI` to `true`. The pinned scanner only runs in that mode. Keep credentials out of source and logs.
 
 ## Scope and evidence
 
-- Only run against this trusted, dependency-free TypeScript sample. Its compiled source and consumer execute on your computer. npm lifecycle scripts are disabled during offline pack and install. The runner supports the root and format modules and a single allowed manifest addition.
+- Only run against this trusted, dependency-free TypeScript sample. Its compiled source and consumer execute on your computer. npm lifecycle scripts are disabled during offline pack and install. Remote review is limited to the original format-module repair.
 - `runs/ID/events.jsonl` contains UTC timestamps and checkpoints. `before.json` and `after.json` record exit status, packed paths, integrity and consumer evidence. `report.html` displays the run, and `result.json` records the local decision. A rejected proposal has no retest. A correct tarball can pass without a repair.
 - The normal CLI saves a proposal inside the run. `npm.cmd run branch -- ID` is a separate review step for a verified repair. The command uses a temporary Git index, rechecks the tarball and reuses the same branch on retry. It requires a committed sample.
-- After a live branch is published and analyzed separately, run `npm.cmd run gate -- ID OWNER/REPO FULL_COMMIT_SHA` from the original candidate checkout with authenticated GitHub CLI. It checks the local branch receipt, sample contents and matching GitHub SonarCloud check. Pending, missing, stale and failed checks block approval. Read `gate.json` for the point-in-time decision. Rerun it before review. The GitHub workflow runs tests. SonarQube Cloud must be connected separately.
+- After a live branch is published and analyzed separately, run `npm.cmd run gate -- ID OWNER/REPO FULL_COMMIT_SHA` from the original candidate checkout with authenticated GitHub CLI. It checks the local branch receipt, sample contents and matching GitHub Actions test and SonarQube checks. Pending, missing, stale and failed checks block approval. Read `gate.json` for the point-in-time decision. Rerun it before review. The GitHub workflow runs tests. SonarQube Cloud must be connected separately.
 - Local logs, generated reports and credentials are ignored. For a submission, deliberately include only reviewed, sanitized evidence of a genuine live run. Retain accurate tool attribution and footage of actual development and recovery.
 
 ## Development record
 
-Codex built the initial local implementation and tests. The live provider adapter targets Tirion, while Omega runs the workflow in both modes. Offline runs are development checks. Night Shift requires Tirion as the primary development tool, a real unattended run, a public repository, a passing event quality gate on main, a demo and feedback. See the [official rules](https://www.wemakedevs.org/hackathons/nightshift/rules).
+Codex built the initial local implementation and tests. Tirion generated the scheduler, reconciliation logic, dashboard API, timeline and several test suites for the upgrade. Codex reviewed, corrected and integrated these changes and implemented the package variants, supervisor, reporting and dashboard design. The live provider adapter targets Tirion, while Omega runs the workflow in both modes. Offline runs are development checks. Night Shift requires Tirion as the primary development tool, a real unattended run, a public repository, a passing event quality gate on main, a demo and feedback. See the [official rules](https://www.wemakedevs.org/hackathons/nightshift/rules).
 
 MIT licensed.

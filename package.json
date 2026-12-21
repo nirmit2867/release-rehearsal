@@ -15,7 +15,10 @@
     "shift": "node src/shift.ts shift",
     "gate": "node src/shift.ts gate",
     "branch": "node src/branch.ts",
-    "provider": "node src/check-provider.ts"
+    "provider": "node src/check-provider.ts",
+    "dashboard": "node src/dashboard.ts",
+    "coverage": "c8 --all --include=src/** --reporter=json-summary --reporter=text --reporter=lcov node --test test/*.test.ts",
+    "test:ui": "node test/ui.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",
@@ -24,6 +27,8 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "c8": "10.1.3",
+    "playwright-core": "1.56.1",
     "typescript": "~5.9.3"
   }
 }

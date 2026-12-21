@@ -3,11 +3,12 @@ import { AgentWorkflowRunner, SqliteOmegaDurableTaskJournalStore, OmegaRuntime, 
 import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { proposeFix, rehearse, type Candidate } from "./artifact.ts";
+import { repairPlan, proposeFix, rehearse, type Candidate } from "./artifact.ts";
 import { modelFor, replyObject } from "./model.ts";
 
-export async function execute(folder: string, candidate: Candidate, offline: boolean, drill: boolean) {
-  const model = modelFor(offline);
+export async function execute(folder: string, candidate: Candidate, offline: boolean, drill: boolean, limit=4, baseModel?:string) {
+  const plan = repairPlan(candidate);
+  const model = modelFor(offline,{folder,limit,model:baseModel,allowedFile:plan?.addFile ?? null});
   const path = (name: string) => join(folder, name);
   function record(event: string, fields: Record<string, unknown> = {}) {
     const entry = { at: new Date().toISOString(), mode: model.id, event, ...fields };
@@ -20,9 +21,9 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
   }
   const read = (name: string) => JSON.parse(readFileSync(path(name), "utf8"));
   const inspector = { id: "inspector", name: "Release inspector", model: model.id, tools: [],
-    instructions: 'Compare the exported paths to packed files. Return {"missing":"dist/path.js","reason":"one sentence"} or missing:null.' };
+    instructions: 'Compare the exported paths, types and styles to packed files. Return {"missing":"dist/path.js","reason":"one sentence"} or missing:null.' };
   const repair = { id: "repairer", name: "Manifest repair reviewer", model: model.id, tools: [],
-    instructions: 'Review the inspector finding and original evidence. Propose one exact missing compiled file for the files list as {"addFile":"dist/path.js"}. For unsupported cases return {"addFile":null}.' };
+    instructions: 'Review the inspector finding and original evidence. Propose one exact missing compiled JS, CSS or declaration file, or correct a mistyped format export to dist/format.js as {"addFile":"dist/path.js"}. For unsupported cases return {"addFile":null}.' };
   const tools = new ToolRegistry();
   tools.register(tool({
     name: "probe", description: "Pack and test the unmodified npm candidate", inputSchema: {},
@@ -30,7 +31,7 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
       if (!existsSync(path("before.json"))) save("before.json", rehearse(candidate));
       const before = read("before.json");
       record("consumer.before", before);
-      return { ...before, exports: candidate.manifest.exports };
+      return { ...before, manifest: candidate.manifest };
     }
   }));
   tools.register(tool({
@@ -38,9 +39,8 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
     execute: async ({ proposal }) => {
       const before = read("before.json");
       const reply = typeof proposal === "string" ? replyObject(proposal) : proposal as {addFile?:string};
-      const allowed = !before.ok && before.detail.includes("ERR_MODULE_NOT_FOUND")
-        && !before.files.includes("dist/format.js") && reply?.addFile === "dist/format.js";
-      if (allowed) save("package.json", proposeFix(candidate, reply.addFile).manifest);
+      const allowed = Boolean(!before.ok && plan && reply?.addFile === plan.addFile);
+      if (allowed && plan) save("package.json", proposeFix(candidate, plan.addFile).manifest);
       record("proposal.checked", { allowed });
       return { allowed };
     }
@@ -51,13 +51,14 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
       const before = read("before.json");
       let after = null;
       if (existsSync(path("package.json"))) {
-        const fixed = proposeFix(candidate, "dist/format.js");
+        if (!plan || before.ok) throw new Error("Unexpected proposal");
+        const fixed = proposeFix(candidate, plan.addFile);
         if (JSON.stringify(read("package.json")) !== JSON.stringify(fixed.manifest)) throw new Error("Proposal changed");
         if (!existsSync(path("after.json"))) save("after.json", rehearse(fixed));
         after = read("after.json");
       }
       const result = { mode: offline ? "offline" : "live", fingerprint: candidate.fingerprint,
-        before, after, gate: "pending", readyForMerge: false };
+        before, after, scenario:candidate.scenario, kind:plan?.kind ?? null, gate: "pending", readyForMerge: false };
       save("result.json", result);
       record("consumer.after", { status: after?.ok ?? "skipped", gate: result.gate });
       return result;
