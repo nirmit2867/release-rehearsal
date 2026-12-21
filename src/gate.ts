@@ -4,12 +4,33 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { proposeFix, readCandidate } from "./artifact.ts";
 
-type Check = { head_sha: string; app?: { slug: string }; status: string;
-  conclusion?: string; details_url?: string; name: string; id: number };
+const SONAR_APP_ID = 12526;
+const SONAR_APP_SLUGS = new Set(["sonarqubecloud", "sonarcloud"]);
+
+type Check = {
+  head_sha: string;
+  app?: { id?: number; slug?: string } | null;
+  status: string;
+  conclusion?: string | null;
+  details_url?: string;
+  name: string;
+  id: number;
+};
+
+function isOfficialSonarApp(app: Check["app"]): boolean {
+  if (!app || app.id !== SONAR_APP_ID || typeof app.slug !== "string") return false;
+  return SONAR_APP_SLUGS.has(app.slug);
+}
+
 export function gateFor(checks: Check[], revision: string) {
-  const latest = checks.filter(check => check.app?.slug === "sonarcloud"
-    && check.head_sha === revision && /sonar(quality|qube|cloud)/i.test(check.name))
-    .sort((a,b) => b.id - a.id)[0];
+  const latest = checks
+    .filter(
+      (check) =>
+        isOfficialSonarApp(check.app) &&
+        check.head_sha === revision &&
+        /sonar(quality|qube|cloud)/i.test(check.name),
+    )
+    .sort((a, b) => b.id - a.id)[0];
   if (!latest || latest.status !== "completed") return { status: "pending" };
   return { status: latest.conclusion === "success" ? "passed" : "blocked", url: latest.details_url };
 }
