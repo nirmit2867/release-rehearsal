@@ -24,11 +24,12 @@ Install [Tirion](https://github.com/tirioncode/tirion#install) on PATH or use th
 ```powershell
 & '.\.local\tirion\tirion.exe' auth login --setup
 & '.\.local\tirion\tirion.exe' auth status
+npm.cmd run provider
 npm.cmd start -- run live-check
 Start-Process .\runs\live-check\report.html
 ```
 
-Use this first live check to validate your provider before scheduling a shift. A failed provider call stops that workflow. Fix the provider and resume with the original ID if the checkpoint is valid. Inspect the log before retrying. Never share credentials, raw checkpoints, journal files or complete model transcripts.
+The provider probe asks for a small JSON reply from the configured model in an isolated worker directory. For Gemini, select Google Gemini API in Tirion setup and save the key in the User credential store. Each agent is limited to one model request per turn with tools disabled. Use this first live check to validate your provider before scheduling a shift. A failed provider call stops that workflow. Fix the provider and resume with the original ID if the checkpoint is valid. Inspect the log before retrying. Never share credentials, raw checkpoints, journal files or complete model transcripts.
 
 ## Recovery drill
 
