@@ -1,3 +1,4 @@
+import { executable } from "./executable.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +18,7 @@ if (!result.after?.ok || result.before.ok || candidate.fingerprint !== result.fi
 
 const scratch = mkdtempSync(join(tmpdir(), "rr-index-"));
 function git(args: string[], input?: string) {
-  return execFileSync("git", args, {
+  return execFileSync(executable("git"), args, {
     env: { ...process.env, GIT_INDEX_FILE: join(scratch, "index") },
     input, encoding:"utf8", windowsHide:true, stdio:"pipe"
   }).trim();

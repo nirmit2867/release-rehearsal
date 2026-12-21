@@ -1,3 +1,4 @@
+import { executable } from "./executable.ts";
 import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
 import { readFileSync } from "node:fs";
@@ -47,7 +48,7 @@ export function review(runDir: string, repository: string, revision: string) {
   if (evidence.mode !== "live" || !evidence.after?.ok || evidence.fingerprint !== candidate.fingerprint) {
     throw new Error("Requires a successful live repair of the current candidate");
   }
-  const gitFile = (path: string) => execFileSync("git", ["show", revision + ":sample/" + path],
+  const gitFile = (path: string) => execFileSync(executable("git"), ["show", revision + ":sample/" + path],
     { encoding: "utf8", windowsHide: true }).replaceAll("\r\n", "\n");
   const expected = proposeFix(candidate, "dist/format.js");
   if (!isDeepStrictEqual(JSON.parse(gitFile("package.json")), expected.manifest) ||
@@ -57,7 +58,7 @@ export function review(runDir: string, repository: string, revision: string) {
     throw new Error("Commit does not match the tested release candidate");
   }
   const path = "repos/" + repository + "/commits/" + revision + "/check-runs?per_page=100";
-  const response = JSON.parse(execFileSync("gh", ["api", path], {encoding: "utf8", timeout: 30_000, windowsHide: true}));
+  const response = JSON.parse(execFileSync(executable("gh"), ["api", path], {encoding: "utf8", timeout: 30_000, windowsHide: true}));
   const gate = gateFor(response.check_runs, revision);
   return { revision, repository, ...gate, readyForHumanReview: gate.status === "passed" };
 }

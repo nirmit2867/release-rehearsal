@@ -6,7 +6,11 @@ import { promisify } from "node:util";
 import type { ModelProvider } from "@future-agi/omega-core";
 
 export function replyObject(text: string) {
-  const answer = JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+  let payload = text.trim();
+  if (payload.startsWith("```") && payload.endsWith("```")) {
+    payload = payload.slice(3, -3).replace(/^json/i, "").trim();
+  }
+  const answer = JSON.parse(payload);
   if (!answer || typeof answer !== "object" || Array.isArray(answer)) throw new Error("Invalid structured reply");
   return answer;
 }
