@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { isDeepStrictEqual } from "node:util";
@@ -23,7 +23,11 @@ function git(args: string[], input?: string) {
   }).trim();
 }
 try {
-  const base = git(["rev-parse", "HEAD"]);
+  const receipt = join(folder, "branch.json");
+  const base = existsSync(receipt)
+    ? JSON.parse(readFileSync(receipt, "utf8")).base
+    : git(["rev-parse", "HEAD"]);
+  if (!/^[a-f0-9]{40}$/.test(base)) throw new Error("Invalid base revision");
   const branch = "rehearsal/" + result.mode + "-" + id;
   for (const file of ["package.json", "src/format.ts", "src/index.ts", "consumer.mjs"]) {
     const committed = git(["show", base + ":sample/" + file]);
@@ -46,7 +50,7 @@ try {
       "commit-tree",tree,"-p",base,"-m","Include the format subpath in the npm tarball (" + result.mode + ")"]);
     git(["update-ref",ref,commit,"0".repeat(40)]);
   }
-  writeFileSync(join(folder, "branch.json"), JSON.stringify({branch, base, commit}, null, 2));
+  writeFileSync(receipt, JSON.stringify({branch, base, commit}, null, 2));
   console.log("Local review branch", branch, commit);
 } finally {
   rmSync(scratch, {recursive:true, force:true, maxRetries:3});
