@@ -720,3 +720,85 @@ footer {
     display: none;
   }
 }
+
+.versions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: #0e121b;
+  padding: 14px;
+  border-radius: 9px;
+  font: 14px var(--mono);
+  color: #c4c8df;
+}
+.versions span:last-child {
+  color: var(--mint);
+  text-align: right;
+}
+.versions small {
+  display: block;
+  margin-top: 6px;
+}
+.finding {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.finding strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.finding code {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+}
+.advice {
+  color: var(--purple);
+  background: #242139;
+  padding: 11px;
+  border-radius: 8px;
+}
+@media (min-width: 881px) {
+  #detail {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+
+#scopes:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+#scopes button {
+  background: #161a25;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 7px 14px;
+  color: #adb7d2;
+  font: 13px var(--mono);
+}
+#scopes button:hover,
+#scopes button[aria-pressed="true"] {
+  color: var(--mint);
+  background: #152c29;
+  border-color: #305952;
+}
+@media (max-width: 580px) {
+  #scopes button {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  #scopes:not([hidden]) {
+    gap: 5px;
+  }
+}

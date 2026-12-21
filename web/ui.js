@@ -75,10 +75,45 @@ function options() {
     .join("");
   return current;
 }
+const phaseTitle = {
+  import: "ES modules",
+  require: "CommonJS",
+  types: "TypeScript",
+  migration: "Upgrade review",
+};
+const titleFor = (p) =>
+  p.detail?.audit
+    ? p.detail.audit.name + " · " + phaseTitle[p.detail.audit.phase]
+    : (names[p.scenario] ?? p.scenario);
+function checkName(value) {
+  const [phase, entry] = value.split(" · ");
+  if (phase === "migration") return entry.replace("peer-dependency-change:", "Peer range · ");
+  return phaseTitle[phase] + " · " + (entry === "." ? "package root" : entry);
+}
+const adviceText = { pin: "Keep the baseline", test: "Run integration tests", upgrade: "Trial the upgrade" };
+function comparison(run) {
+  const a = run.audit,
+    advice = a.advisory;
+  const findings = a.findings
+    .map(
+      (f, i) => `<div class="finding"><strong>${esc(checkName(f.check))}</strong>
+  <small class="${f.level === "review" ? "gold" : f.level === "change" ? "purple" : "green"}">${esc(f.level)}${i === advice?.priority ? " · priority" : ""}</small>
+  <code>${esc(f.baseline)} ${f.baseline === f.candidate ? "" : " → " + esc(f.candidate)}</code></div>`,
+    )
+    .join("");
+  return `<div class="between"><h2>Compatibility</h2>${badge(run.status)}</div>
+  <h3>${esc(a.name)} · ${phaseTitle[a.phase]}</h3>
+  <div class="versions"><span>${esc(a.baseline)}<small>${a.counts[0]} files</small></span>${icon("arrow")}<span>${esc(a.candidate)}<small>${a.counts[1]} files</small></span></div>
+  <p class="detail">Read-only · Integrity verified · Static checks</p>
+  ${advice ? `<p class="advice">${esc(advice.source)} · ${esc(adviceText[advice.action] ?? advice.error)}</p>` : ""}
+  <h4>Consumer checks</h4>${findings}<h4>Agent timeline</h4>${timeline(run)}
+  ${evidence(run.id, "result.json", "Open findings")}`;
+}
 function line(p, i) {
   const run = p.detail;
-  const title = names[p.scenario] ?? p.scenario;
+  const title = titleFor(p);
   const sub =
+    (run?.audit ? run.audit.baseline + " → " + run.audit.candidate : null) ??
     p.reason ??
     (p.reused
       ? "Reused verification"
@@ -103,6 +138,7 @@ function line(p, i) {
 }
 function info(p) {
   const run = p.detail;
+  if (run?.audit) return comparison(run);
   const review = /^https:\/\/github\.com\/nirmit2867\/release-rehearsal\/pull\/\d+$/.test(p.pr)
     ? '<a href="' +
       esc(p.pr) +
@@ -128,12 +164,18 @@ function stats(passes, s) {
   const requests = passes.reduce((n, p) => n + (p.requests || 0), 0);
   const reused = passes.length - unique.length;
   const list = [
-    ["layers", "Checks", passes.length, reused + " reused", "purple"],
+    [
+      "layers",
+      "Checks",
+      passes.length,
+      s.portfolio ? "of " + s.planned + " planned" : reused + " reused",
+      "purple",
+    ],
     [
       "check",
-      "Repairs verified",
-      verified,
-      unique.filter((p) => p.outcome === "healthy").length + " healthy",
+      s.portfolio ? "Packages checked" : "Repairs verified",
+      s.portfolio ? new Set(passes.map((p) => p.detail?.audit?.name).filter(Boolean)).size : verified,
+      s.portfolio ? "across " + unique.filter((p) => p.detail?.audit).length + " checks" : unique.filter((p) => p.outcome === "healthy").length + " healthy",
       "green",
     ],
     [
@@ -162,6 +204,35 @@ function stats(passes, s) {
     )
     .join("");
 }
+const scopes = document.createElement("div");
+scopes.id = "scopes";
+scopes.setAttribute("aria-label", "Filter by package");
+scopes.setAttribute("role", "group");
+$("stats").after(scopes);
+let scope = "";
+scopes.onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  scope = b.dataset.name;
+  index = -1;
+  $("filter").value = "";
+  draw();
+};
+function scopeBar(passes, enabled) {
+  scopes.hidden = !enabled;
+  if (!enabled) {
+    scope = "";
+    scopes.innerHTML = "";
+    return;
+  }
+  const packages = [...new Set(passes.map((p) => p.detail?.audit?.name).filter(Boolean))];
+  scopes.innerHTML = ["", ...packages]
+    .map(
+      (name) =>
+        `<button data-name="${esc(name)}" aria-pressed="${name === scope}">${esc(name || "All packages")}</button>`,
+    )
+    .join("");
+}
 function draw() {
   const s = options();
   if (!s) {
@@ -187,16 +258,19 @@ function draw() {
   const elapsed = duration((done ? passes.at(-1)?.ended || start : Date.now()) - start);
   $("links").innerHTML = s.shift
     ? evidence(s.id, "morning.html", "Morning report")
-    : s.status === "running"
-      ? ""
-      : evidence(s.id, "report.html", "Run report");
+    : s.audit
+      ? evidence(s.id, "result.json", "Findings")
+      : s.status === "running"
+        ? ""
+        : evidence(s.id, "report.html", "Run report");
   $("hero").innerHTML =
     `<div class="eyebrow">${icon("pulse")} ${offline ? "Offline rehearsal" : "Live rehearsal"} <span> / </span> ${esc(passes.find((p) => p.detail?.model)?.detail?.model ?? (offline ? "Omega" : "Tirion × Omega"))}</div>
  <h1>Shift overview ${badge(done ? "Complete" : "In progress")}</h1>
- <div class="meta">${icon("cube")} @rehearsal/shift-clock <i></i> ${icon("clock")} ${utc(start)} UTC · ${elapsed}</div>`;
+ <div class="meta">${icon("cube")} ${s.portfolio ? "npm release candidates" : esc(s.audit?.name ?? "@rehearsal/shift-clock")} <i></i> ${icon("clock")} ${utc(start)} UTC · ${elapsed}</div>`;
   stats(passes, s);
   const filter = $("filter").value.toLowerCase();
-  const match = (p) => !filter || p.outcome === filter;
+  scopeBar(passes, s.portfolio);
+  const match = (p) => (!scope || p.detail?.audit?.name === scope) && (!filter || p.outcome === filter);
   if (!passes[index] || !match(passes[index])) index = passes.findIndex(match);
   const p = passes[index];
   $("detail").innerHTML = p ? info(p) : "<p>No matching check.</p>";
@@ -213,7 +287,7 @@ function draw() {
       .map(
         (q) =>
           "<section><h3>" +
-          esc(names[q.scenario]) +
+          esc(titleFor(q)) +
           " · " +
           utc(q.started) +
           "</h3>" +
@@ -231,7 +305,8 @@ function draw() {
         : "");
     if (p?.detail) {
       const r = p.detail;
-      html += "<h3>" + esc(names[r.scenario]) + "</h3>" + evidence(r.id, "events.jsonl", "Workflow events");
+      html += "<h3>" + esc(titleFor(p)) + "</h3>" + evidence(r.id, "events.jsonl", "Workflow events");
+      if (r.audit) html += evidence(r.id, "result.json", "Verified archive comparison");
       if (r.before) html += evidence(r.id, "before.json", "Original tarball");
       if (r.after)
         html +=
@@ -266,6 +341,7 @@ async function refresh() {
   }
 }
 $("history").onchange = (e) => {
+  scope = "";
   selected = e.target.value;
   history.replaceState(null, "", "?run=" + encodeURIComponent(selected));
   index = 0;

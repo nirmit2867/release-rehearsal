@@ -1,6 +1,8 @@
 export function timeline(run, expanded = false) {
   const events = run?.events || [];
   const labels = {
+    "audit.probed": "Archive comparison complete",
+    "audit.checked": "Policy decision recorded",
     start: "Workflow started",
     "consumer.before": run.before?.ok ? "Consumer passed" : "Consumer failed",
     "proposal.checked": "Manifest policy checked",
@@ -12,13 +14,25 @@ export function timeline(run, expanded = false) {
     "model.attempt": "Tirion request",
     "model.success": "Model replied",
   };
-  const steps = { inspect: "Inspector · inspect tarball", repair: "Reviewer · assess repair" };
+  const steps = {
+    review: "Reviewer · migration risk",
+    inspect: "Inspector · inspect tarball",
+    repair: "Reviewer · assess repair",
+  };
   const filteredEvents = events.filter(
     (e) =>
       expanded ||
       (e.event === "checkpoint"
         ? steps[e.next?.[0]]
-        : ["consumer.before", "consumer.after", "drill.pause", "resume", "failed"].includes(e.event)),
+        : [
+            "audit.probed",
+            "audit.checked",
+            "consumer.before",
+            "consumer.after",
+            "drill.pause",
+            "resume",
+            "failed",
+          ].includes(e.event)),
   );
   const itemsHtml = filteredEvents
     .map((e) => {

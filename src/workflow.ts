@@ -9,17 +9,7 @@ import { modelFor, replyObject } from "./model.ts";
 export async function execute(folder: string, candidate: Candidate, offline: boolean, drill: boolean, limit=4, baseModel?:string) {
   const plan = repairPlan(candidate);
   const model = modelFor(offline,{folder,limit,model:baseModel,allowedFile:plan?.addFile ?? null});
-  const path = (name: string) => join(folder, name);
-  function record(event: string, fields: Record<string, unknown> = {}) {
-    const entry = { at: new Date().toISOString(), mode: model.id, event, ...fields };
-    appendFileSync(path("events.jsonl"), JSON.stringify(entry) + "\n");
-    console.log(entry.at, entry.mode, event, JSON.stringify(fields));
-  }
-  function save(name: string, value: unknown) {
-    writeFileSync(path(name + ".tmp"), JSON.stringify(value, null, 2) + "\n");
-    renameSync(path(name + ".tmp"), path(name));
-  }
-  const read = (name: string) => JSON.parse(readFileSync(path(name), "utf8"));
+  const {path,read,save,record} = logbook(folder,model.id);
   const inspector = { id: "inspector", name: "Release inspector", model: model.id, tools: [],
     instructions: 'Compare the exported paths, types and styles to packed files. Return {"missing":"dist/path.js","reason":"one sentence"} or missing:null.' };
   const repair = { id: "repairer", name: "Manifest repair reviewer", model: model.id, tools: [],
@@ -73,11 +63,34 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
     toolStep("verify", "verify", { arguments: {} }),
     outputStep("final", { inputFrom: "nodes.verify.content" })
   ] }).workflow;
+  await runDurable(folder,candidate.fingerprint,drill,workflow,tools,model,[inspector,repair]);
+}
+
+export function logbook(folder:string, mode:string){
+  const path = (name: string) => join(folder, name);
+  function record(event: string, fields: Record<string, unknown> = {}) {
+    const entry = { at: new Date().toISOString(), mode, event, ...fields };
+    appendFileSync(path("events.jsonl"), JSON.stringify(entry) + "\n");
+    console.log(entry.at, entry.mode, event, JSON.stringify(fields));
+  }
+  function save(name: string, value: unknown) {
+    writeFileSync(path(name + ".tmp"), JSON.stringify(value, null, 2) + "\n");
+    renameSync(path(name + ".tmp"), path(name));
+  }
+  const read = (name: string) => JSON.parse(readFileSync(path(name), "utf8"));
+
+  return {path,read,save,record};
+}
+
+export async function runDurable(folder:string,fingerprint:string,drill:boolean,
+  workflow:Parameters<AgentWorkflowRunner["run"]>[0],tools:ToolRegistry,
+  model:ReturnType<typeof modelFor>,agents:NonNullable<ConstructorParameters<typeof AgentWorkflowRunner>[0]>["agents"]){
+  const {path,read,save,record}=logbook(folder,model.id);
   const store = await SqliteOmegaDurableTaskJournalStore.open(path("journal.sqlite"));
   const runner = new AgentWorkflowRunner({
     journal: { store, runId: folder.slice(5) },
     runtime: new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) }),
-    agents: [inspector, repair],
+    agents,
     onEvent: async event => {
       if (event.kind !== "workflow.checkpointed") return;
       const point = event.checkpoint;
@@ -96,7 +109,7 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
     record("completed", { recovered: true });
     return;
   }
-  const input = { fingerprint: candidate.fingerprint, mode: model.id };
+  const input = { fingerprint, mode: model.id };
   record(checkpoint ? "resume" : "start", { next: checkpoint?.nextNodeIds, ...input });
   const run = await (checkpoint ? runner.resume(workflow, { input }, { checkpoint }) : runner.run(workflow, { input }))
     .finally(() => store.close());

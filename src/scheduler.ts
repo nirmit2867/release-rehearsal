@@ -11,6 +11,7 @@ export type Config = {
   model?: string;
   publish?: boolean;
   drill?: boolean;
+  portfolio?: boolean;
 };
 
 export type Result = {
@@ -41,6 +42,7 @@ export type Hooks = {
   report: (passes: Pass[], started: number, finished: boolean) => void;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
+  localProbe?: (scenario:string)=>boolean;
   usage?: (run: string) => number;
 };
 
@@ -61,6 +63,9 @@ function atomicWriteFile(filePath: string, content: string): void {
 
 export async function runSchedule(folder: string, config: Config, hooks: Hooks): Promise<void> {
   if (!(config.intervalMs > 0 && config.durationMs >= 0 && config.budget >= 0)) throw new Error("Invalid schedule");
+  if (config.portfolio && config.durationMs && config.scenarios.length!==1+Math.floor(config.durationMs/config.intervalMs)) {
+    throw new Error("The release queue must cover every slot");
+  }
   const getNow = hooks.now || (() => Date.now());
   const doSleep = hooks.sleep || ((ms: number) => new Promise((r) => setTimeout(r, ms)));
   const statePath = path.join(folder, "state.json");
@@ -104,7 +109,8 @@ export async function runSchedule(folder: string, config: Config, hooks: Hooks):
     }
 
     if (!state.inFlightKey) slot = Math.max(slot, currentSlot());
-    for (const scenario of config.scenarios) {
+    const scheduled = config.portfolio && totalSlots>0 ? [config.scenarios[slot]] : config.scenarios;
+    for (const scenario of scheduled) {
       let runId = `${config.id}-${slot}-${scenario}`;
       if (state.passes.some((p) => p.slot === slot && p.scenario === scenario)) {
         continue;
@@ -123,7 +129,9 @@ export async function runSchedule(folder: string, config: Config, hooks: Hooks):
       );
 
       const totalUsed = state.passes.reduce((sum, p) => sum + p.requests, 0);
-      const remaining = config.budget - totalUsed;
+      const exhausted = state.passes.some(p=>p.reason === "Daily quota reached");
+      const remaining = exhausted ? 0 : Math.max(0,config.budget - totalUsed);
+      const probe = hooks.localProbe?.(scenario);
 
       if (cached) {
         runId = cached.run;
@@ -131,10 +139,10 @@ export async function runSchedule(folder: string, config: Config, hooks: Hooks):
         outcome = cached.outcome;
         requests = 0;
         reason = cached.reason;
-      } else if (!config.offline && state.passes.some(p => p.reason === "Daily quota reached")) {
+      } else if (!config.offline && !probe && exhausted) {
         outcome = "blocked";
         reason = "Daily quota reached";
-      } else if (!config.offline && remaining <= 0) {
+      } else if (!config.offline && !probe && remaining <= 0) {
         outcome = "blocked";
         requests = 0;
         reason = "Budget exhausted";

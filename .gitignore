@@ -11,3 +11,4 @@ runs/*
 *.log
 .sonar/
 .scannerwork/
+/work/

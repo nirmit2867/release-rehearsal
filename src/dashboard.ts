@@ -3,6 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 
+import {jobFor} from "./catalog.ts";
+import type {Audit} from "./audit.ts";
+
 export interface Event {
   at: string;
   event: string;
@@ -32,6 +35,7 @@ export interface Run {
   model?: string;
   kind?: string;
   events: Event[];
+  audit?: Audit;
   before?: EvidenceDetail;
   after?: EvidenceDetail;
 }
@@ -64,6 +68,8 @@ export interface Shift {
   passes: Pass[];
   active: string | null;
   finished: boolean;
+  portfolio: boolean;
+  planned:number;
 }
 
 const ALLOWED_EVIDENCE_FILES = new Set([
@@ -161,17 +167,26 @@ function scanRunsAndShifts(root: string): { runs: Run[]; shifts: Shift[] } {
       };
 
       const modeVal = resultJson?.mode ?? (runJson?.offline ? "offline" : "live");
-      const statusVal = resultJson?.before?.ok ? "healthy" : resultJson?.after?.ok ? "verified"
+      const scenario = String(runJson?.scenario || "sample");
+      const job=jobFor(scenario);
+      const raw = resultJson?.audit;
+      const audit:Audit|undefined=job && raw && Array.isArray(raw.findings) ? {
+        name:job.pair.name,baseline:job.pair.base.version,candidate:job.pair.rc.version,phase:job.phase,
+        hold:Boolean(raw.hold),counts:raw.counts.slice(0,2).map(Number),
+        findings:raw.findings.slice(0,100).map((f:any)=>({check:String(f.check),level:f.level,baseline:String(f.baseline),candidate:String(f.candidate)})),
+        advisory:raw.advisory?{action:raw.advisory.action,priority:raw.advisory.priority,error:raw.advisory.error,source:raw.advisory.source}:undefined
+      }:undefined;
+      const statusVal = audit ? (audit.hold||audit.advisory?.error?"blocked":"healthy") : resultJson?.before?.ok ? "healthy" : resultJson?.after?.ok ? "verified"
         : resultJson ? "blocked" : events.at(-1)?.event === "failed" ? "failed" : "running";
 
       runs.push({
         id,
         mode: modeVal === "live" ? "live" : "offline",
-        scenario: String(runJson?.scenario || "sample"),
+        scenario,audit,
         start: String(runJson?.start || events.at(0)?.at || new Date(0).toISOString()),
         end: String(runJson?.end || events.at(-1)?.at || new Date(0).toISOString()),
         status: statusVal,
-        gate: String(gateJson?.gate || gateJson?.status || (modeVal === "offline" ? "local" : "pending")),
+        gate:job?"read-only":String(gateJson?.gate || gateJson?.status || (modeVal === "offline" ? "local" : "pending")),
         ...(gateJson?.pr ? { pr: String(gateJson.pr) } : {}),
         ...(gateJson?.sha || gateJson?.revision ? { sha: String(gateJson.sha || gateJson.revision) } : {}),
         requests,
@@ -210,6 +225,7 @@ function scanRunsAndShifts(root: string): { runs: Run[]; shifts: Shift[] } {
         budget: Number(cfg.budget || 0),
         passes,
         active: stateJson.inFlightKey ? String(stateJson.inFlightKey) : null,
+        portfolio:Boolean(cfg.portfolio),planned:cfg.scenarios?.length??0,
         finished: Boolean(stateJson.finished)
       });
     }
