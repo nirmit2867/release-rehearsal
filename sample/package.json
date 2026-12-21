@@ -1,0 +1,13 @@
+{
+  "name": "@rehearsal/shift-clock",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "files": [
+    "dist/index.js"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./format": "./dist/format.js"
+  }
+}

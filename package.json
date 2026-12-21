@@ -1,0 +1,28 @@
+{
+  "name": "release-rehearsal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "start": "node src/cli.ts",
+    "tirion": "\".local/tirion/tirion.exe\"",
+    "shift": "node src/shift.ts shift",
+    "gate": "node src/shift.ts gate",
+    "branch": "node src/branch.ts"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}

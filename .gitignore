@@ -1,0 +1,13 @@
+node_modules/
+.local/
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+*.tgz
+runs/*
+!runs/.gitkeep
+*.log
+.sonar/
+.scannerwork/

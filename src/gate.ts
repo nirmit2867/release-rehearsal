@@ -1,0 +1,42 @@
+import { execFileSync } from "node:child_process";
+import { isDeepStrictEqual } from "node:util";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { proposeFix, readCandidate } from "./artifact.ts";
+
+type Check = { head_sha: string; app?: { slug: string }; status: string;
+  conclusion?: string; details_url?: string; name: string; id: number };
+export function gateFor(checks: Check[], revision: string) {
+  const latest = checks.filter(check => check.app?.slug === "sonarcloud"
+    && check.head_sha === revision && /sonar(quality|qube|cloud)/i.test(check.name))
+    .sort((a,b) => b.id - a.id)[0];
+  if (!latest || latest.status !== "completed") return { status: "pending" };
+  return { status: latest.conclusion === "success" ? "passed" : "blocked", url: latest.details_url };
+}
+
+// Explicit read-only command. The routine local rehearsal never contacts GitHub.
+export function review(runDir: string, repository: string, revision: string) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repository) || !/^[a-f0-9]{40}$/.test(revision)) {
+    throw new Error("Expected owner/repo and a full commit SHA");
+  }
+  const branch = JSON.parse(readFileSync(join(runDir, "branch.json"), "utf8"));
+  if (branch.commit !== revision) throw new Error("Check the exact local review commit");
+  const evidence = JSON.parse(readFileSync(join(runDir, "result.json"), "utf8"));
+  const candidate = readCandidate();
+  if (evidence.mode !== "live" || !evidence.after?.ok || evidence.fingerprint !== candidate.fingerprint) {
+    throw new Error("Requires a successful live repair of the current candidate");
+  }
+  const gitFile = (path: string) => execFileSync("git", ["show", revision + ":sample/" + path],
+    { encoding: "utf8", windowsHide: true }).replaceAll("\r\n", "\n");
+  const expected = proposeFix(candidate, "dist/format.js");
+  if (!isDeepStrictEqual(JSON.parse(gitFile("package.json")), expected.manifest) ||
+      gitFile("src/index.ts") !== candidate.sources.index ||
+      gitFile("src/format.ts") !== candidate.sources.format ||
+      gitFile("consumer.mjs") !== candidate.consumer) {
+    throw new Error("Commit does not match the tested release candidate");
+  }
+  const path = "repos/" + repository + "/commits/" + revision + "/check-runs?per_page=100";
+  const response = JSON.parse(execFileSync("gh", ["api", path], {encoding: "utf8", timeout: 30_000, windowsHide: true}));
+  const gate = gateFor(response.check_runs, revision);
+  return { revision, repository, ...gate, readyForHumanReview: gate.status === "passed" };
+}
