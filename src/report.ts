@@ -42,7 +42,7 @@ footer{margin-top:28px}nav a{margin-right:16px}@media(max-width:620px){.grid{gri
 <main><h1>${message}</h1><p>${next}</p>
 <div class="grid"><article><small>Original tarball</small><h2>Consumer exit ${escapeHtml(result.before.exit)}</h2>
 <code>${escapeHtml(result.before.detail)}</code><p>${escapeHtml(result.before.files.join(" · "))}</p><a href="before.json">Original evidence</a></article>
-<article><small>After review</small><h2>${verified ? "Clean install passed" : "No verified repair"}</h2>
+<article><small>After review</small><h2>${result.before.ok ? "No retest needed" : verified ? "Clean install passed" : "No verified repair"}</h2>
 <code>${escapeHtml(result.after?.detail ?? "No change applied")}</code><p>${result.after ? escapeHtml(result.after.files.join(" · ")) : ""}</p>
 ${result.after ? '<a href="package.json">Proposed manifest</a> · <a href="after.json">Retest</a>' : ""}</article></div>
 <p><span class="tag ${gate?.readyForHumanReview ? "pass" : ""}">SonarQube · ${escapeHtml(gate?.status ?? "pending")}</span>

@@ -59,7 +59,7 @@ export async function execute(folder: string, candidate: Candidate, offline: boo
       const result = { mode: offline ? "offline" : "live", fingerprint: candidate.fingerprint,
         before, after, gate: "pending", readyForMerge: false };
       save("result.json", result);
-      record("consumer.after", { status: after?.ok ?? false, gate: result.gate });
+      record("consumer.after", { status: after?.ok ?? "skipped", gate: result.gate });
       return result;
     }
   }));
