@@ -11,7 +11,7 @@
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
     "start": "node src/cli.ts",
-    "tirion": "\".local/tirion/tirion.exe\"",
+    "tirion": ".\\.local\\tirion\\tirion.exe",
     "shift": "node src/shift.ts shift",
     "gate": "node src/shift.ts gate",
     "branch": "node src/branch.ts",
