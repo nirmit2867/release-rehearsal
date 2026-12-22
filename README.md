@@ -2,6 +2,12 @@
 
 Shift Clock’s source tests pass even when its documented npm subpath fails for consumers. Release Rehearsal tests the actual tarball, asks two Omega agents to diagnose and repair a packaging mistake, then installs the result in a second clean directory. A human reviews the proposed change. It never publishes to npm or merges branches.
 
+## Overnight evidence
+
+[Read the overnight report and verify the log](runs/overnight-20261222/README.md) · [29-job ledger](runs/overnight-20261222/shift.jsonl) · [Workflow events](runs/overnight-20261222/events.jsonl)
+
+On December 22, 2026, the unattended monitor ran for **7 h 00 m 13 s**. It scheduled 29 distinct jobs at 15-minute intervals, with **1 verified repair, 23 healthy checks and 5 review holds**. The overnight worker never crashed. The recovery demonstration is a separate test.
+
 ## Release candidate comparisons
 
 The portfolio tests seven genuine prereleases from the public npm registry against pinned, earlier stable releases. They are historical comparisons. The repository does not claim to own these projects or to predict the current release status of upstream packages.

@@ -1,0 +1,1705 @@
+{
+  "summary": {
+    "candidates": 7,
+    "planned": 29,
+    "id": "nightshift-20261222",
+    "mode": "Live · Tirion × Omega",
+    "started": "2026-12-21T18:44:27.650Z",
+    "lastCheck": "2026-12-22T01:44:40.448Z",
+    "finished": true,
+    "checks": 29,
+    "verified": 1,
+    "held": 5,
+    "reused": 0,
+    "recovered": 0,
+    "requests": 10,
+    "budget": 10,
+    "reviewable": 1
+  },
+  "log": [
+    {
+      "run": "nightshift-20261222-0-sample",
+      "scenario": "sample",
+      "slot": 0,
+      "started": "2026-12-21T18:44:27.762Z",
+      "ended": "2026-12-21T18:47:49.001Z",
+      "requests": 3,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "cd6116b0a52320880d5bb054874f43b5edb2b635b5f9871f0c945b86cc86c02a",
+      "sha": "d737ce427fdd7d3e2cbd64fa840f2fabf8b19470",
+      "pr": "https://github.com/nirmit2867/release-rehearsal/pull/1",
+      "outcome": "verified",
+      "gate": "passed",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-1-react-import",
+      "scenario": "react-import",
+      "slot": 1,
+      "started": "2026-12-21T18:59:27.763Z",
+      "ended": "2026-12-21T18:59:36.462Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "85833fb52f580fe5e9dce9cdc01a2ad3b29455d36da9bf1aa8c5341b51c8a2fe",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-2-react-require",
+      "scenario": "react-require",
+      "slot": 2,
+      "started": "2026-12-21T19:14:27.757Z",
+      "ended": "2026-12-21T19:14:33.948Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "4ee2948e60b7eb93da4a3c73f9788af59090844ded9a91558207cd21742dc083",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-3-react-types",
+      "scenario": "react-types",
+      "slot": 3,
+      "started": "2026-12-21T19:29:28.004Z",
+      "ended": "2026-12-21T19:29:35.236Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "efba5f1126d2f61ee120bc7a513b82c39414cc0fb8d4f063411d42cf0a5a6566",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-4-react-migration",
+      "scenario": "react-migration",
+      "slot": 4,
+      "started": "2026-12-21T19:44:27.749Z",
+      "ended": "2026-12-21T19:45:37.820Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "665180d2c8422207def8b8ba6af8f58e40cf8d9b40a91c89dc867696b7365d44",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-5-redux-import",
+      "scenario": "redux-import",
+      "slot": 5,
+      "started": "2026-12-21T19:59:27.747Z",
+      "ended": "2026-12-21T19:59:33.872Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "24e8159eef7f0c75916fb4ea4df33ab48439922b3d6fa203a3e07950433ee731",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-6-redux-require",
+      "scenario": "redux-require",
+      "slot": 6,
+      "started": "2026-12-21T20:14:27.753Z",
+      "ended": "2026-12-21T20:14:33.839Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "0b0a6dc50a1e156c680825ce7101fdfe1ce4d4926894702a3ac14d7b1220a023",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-7-redux-types",
+      "scenario": "redux-types",
+      "slot": 7,
+      "started": "2026-12-21T20:29:27.760Z",
+      "ended": "2026-12-21T20:29:33.872Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "540144dcd4d860aecf974724a1c571e3c50c960698c91fdae4b14bce08a892b1",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-8-redux-migration",
+      "scenario": "redux-migration",
+      "slot": 8,
+      "started": "2026-12-21T20:44:27.747Z",
+      "ended": "2026-12-21T20:44:39.532Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "8581584494dfc97a5b614fcd01be5190f8c34539f807604bc041de4d644d6bb3",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-9-vue-import",
+      "scenario": "vue-import",
+      "slot": 9,
+      "started": "2026-12-21T20:59:27.752Z",
+      "ended": "2026-12-21T20:59:33.906Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "977b507d4899bb22bb3fec5e9b7db16e899f1e9b3fdae315a29b20e01a505af7",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-10-vue-require",
+      "scenario": "vue-require",
+      "slot": 10,
+      "started": "2026-12-21T21:14:27.753Z",
+      "ended": "2026-12-21T21:14:34.264Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "95da93eb94edbf7b251c4d501701727df4e216c54740da28a9a512353977bd64",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-11-vue-types",
+      "scenario": "vue-types",
+      "slot": 11,
+      "started": "2026-12-21T21:29:27.773Z",
+      "ended": "2026-12-21T21:29:34.151Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "ba60dfe6462d776b29d0fb685d70b1c5db2b41234b2152be8aeb0a5b749123c3",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-12-vue-migration",
+      "scenario": "vue-migration",
+      "slot": 12,
+      "started": "2026-12-21T21:44:27.758Z",
+      "ended": "2026-12-21T21:44:40.438Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "720bd5ca3ac44dfe715add8252c6dc5467ed3c950895d2652b212a48470c942d",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-13-preact-import",
+      "scenario": "preact-import",
+      "slot": 13,
+      "started": "2026-12-21T21:59:27.749Z",
+      "ended": "2026-12-21T21:59:34.032Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "3447217722a525be8d2e817b5386452994479e0480da1b04d3e1d57fb6f5b6bb",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-14-preact-require",
+      "scenario": "preact-require",
+      "slot": 14,
+      "started": "2026-12-21T22:14:27.754Z",
+      "ended": "2026-12-21T22:14:33.964Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "8ddd62fcb72938aec655cff5d9d04d7a8eb64f665e0bbe0a9251d4628212eb48",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-15-preact-types",
+      "scenario": "preact-types",
+      "slot": 15,
+      "started": "2026-12-21T22:29:27.743Z",
+      "ended": "2026-12-21T22:29:33.897Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "eaa191a54ab899999dc80f1aeb59372bd6dc1c8d578dbd3637987508a983acc5",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-16-preact-migration",
+      "scenario": "preact-migration",
+      "slot": 16,
+      "started": "2026-12-21T22:44:27.756Z",
+      "ended": "2026-12-21T22:44:39.577Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "e8ee625db8a031aaed4bb725489e96106d52fb287271b3866c4797341569c51f",
+      "outcome": "blocked",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-17-react-redux-import",
+      "scenario": "react-redux-import",
+      "slot": 17,
+      "started": "2026-12-21T22:59:27.753Z",
+      "ended": "2026-12-21T22:59:33.961Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "79d3bc43e9ae8986a918d5936d96efea769944e26558fa37848d7f51ec06c147",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-18-react-redux-require",
+      "scenario": "react-redux-require",
+      "slot": 18,
+      "started": "2026-12-21T23:14:27.760Z",
+      "ended": "2026-12-21T23:14:33.898Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "42f539b1aeba8618de507c1a4d26bf95cd4bea2a129979b30621166a46732c2e",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-19-react-redux-types",
+      "scenario": "react-redux-types",
+      "slot": 19,
+      "started": "2026-12-21T23:29:27.757Z",
+      "ended": "2026-12-21T23:29:33.974Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "4c2103fa2468c2b1d00422fd3b692ce6e9f7d6922df6fe3de202bca4a9ba270d",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-20-react-redux-migration",
+      "scenario": "react-redux-migration",
+      "slot": 20,
+      "started": "2026-12-21T23:44:27.771Z",
+      "ended": "2026-12-21T23:44:40.666Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "3f8e9848828517d06a78860c412194b2e1a5629ec503b97dce05b723747531cf",
+      "outcome": "blocked",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-21-date-fns-import",
+      "scenario": "date-fns-import",
+      "slot": 21,
+      "started": "2026-12-21T23:59:27.754Z",
+      "ended": "2026-12-21T23:59:34.206Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "0304f74f3b233686c348009df7ed9bd1b2c0dcd440ba72040aee62c07cb908a9",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-22-date-fns-require",
+      "scenario": "date-fns-require",
+      "slot": 22,
+      "started": "2026-12-22T00:14:27.770Z",
+      "ended": "2026-12-22T00:14:34.180Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "fa7d46724fc389920caab0f6fb40023ae09eb3cd79e48314311ebda9c5e04f5b",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-23-date-fns-types",
+      "scenario": "date-fns-types",
+      "slot": 23,
+      "started": "2026-12-22T00:29:27.749Z",
+      "ended": "2026-12-22T00:29:34.180Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "da40c84e7ac9e671d1c57cc55405a7a26b74a2982733dff6fe5dcb4b45006f54",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-24-date-fns-migration",
+      "scenario": "date-fns-migration",
+      "slot": 24,
+      "started": "2026-12-22T00:44:27.747Z",
+      "ended": "2026-12-22T00:44:40.546Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "7c6419e9cd856fedf6b8c76057e451230472566f5f9d5c459d5585cf1289796c",
+      "outcome": "blocked",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-25-rxjs-import",
+      "scenario": "rxjs-import",
+      "slot": 25,
+      "started": "2026-12-22T00:59:27.757Z",
+      "ended": "2026-12-22T00:59:34.368Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "41adae8f957fbc6564ec3ca736183f99617b496c115171dcc7ae42e065fd3946",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-26-rxjs-require",
+      "scenario": "rxjs-require",
+      "slot": 26,
+      "started": "2026-12-22T01:14:27.761Z",
+      "ended": "2026-12-22T01:14:34.180Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "f42ababb3abf67e80b03012206112af6d8e5367744a745a26abb7bdaee935b7e",
+      "outcome": "healthy",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-27-rxjs-types",
+      "scenario": "rxjs-types",
+      "slot": 27,
+      "started": "2026-12-22T01:29:27.767Z",
+      "ended": "2026-12-22T01:29:34.136Z",
+      "requests": 0,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "a5a96a3e1727dd4f56ab025f0fd731da3e90a01ef59ef83dc856cd24aaaf2d23",
+      "outcome": "blocked",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    },
+    {
+      "run": "nightshift-20261222-28-rxjs-migration",
+      "scenario": "rxjs-migration",
+      "slot": 28,
+      "started": "2026-12-22T01:44:27.750Z",
+      "ended": "2026-12-22T01:44:40.448Z",
+      "requests": 1,
+      "revision": "d1b4c692f46395ca2644296cd66d2ec2a0daa41f",
+      "fingerprint": "294d143f4240faf6ace6e4c5daf4d84855c03d251f5f68e071d15aa6e1b3b7f7",
+      "outcome": "blocked",
+      "gate": "read-only",
+      "reused": false,
+      "recovered": false
+    }
+  ],
+  "packages": [
+    {
+      "name": "react",
+      "from": "18.3.1",
+      "to": "19.0.0-rc.1",
+      "checked": 4,
+      "holds": 0,
+      "priority": "migration · New export keys",
+      "recommendation": "Tirion · test"
+    },
+    {
+      "name": "redux",
+      "from": "4.2.1",
+      "to": "5.0.0-rc.1",
+      "checked": 4,
+      "holds": 0,
+      "priority": "import · .",
+      "recommendation": "Tirion · test"
+    },
+    {
+      "name": "vue",
+      "from": "3.5.22",
+      "to": "3.6.0-rc.20",
+      "checked": 4,
+      "holds": 0,
+      "priority": "import · .",
+      "recommendation": "Tirion · test"
+    },
+    {
+      "name": "preact",
+      "from": "10.26.4",
+      "to": "11.0.0-rc.2",
+      "checked": 4,
+      "holds": 1,
+      "priority": "migration · New export keys",
+      "recommendation": "Tirion · test"
+    },
+    {
+      "name": "react-redux",
+      "from": "8.1.3",
+      "to": "9.0.0-rc.0",
+      "checked": 4,
+      "holds": 6,
+      "priority": "migration · peer-dependency-change:@types/react",
+      "recommendation": "Tirion · test"
+    },
+    {
+      "name": "date-fns",
+      "from": "2.30.0",
+      "to": "3.0.0-rc.2",
+      "checked": 4,
+      "holds": 1,
+      "priority": "migration · engines.node",
+      "recommendation": "Tirion · test"
+    },
+    {
+      "name": "rxjs",
+      "from": "6.6.7",
+      "to": "7.0.0-rc.3",
+      "checked": 4,
+      "holds": 4,
+      "priority": "types · .",
+      "recommendation": "Tirion · test"
+    }
+  ],
+  "audits": [
+    {
+      "name": "react",
+      "baseline": "18.3.1",
+      "candidate": "19.0.0-rc.1",
+      "phase": "import",
+      "counts": [
+        20,
+        27
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./jsx-runtime",
+          "baseline": "jsx-runtime.js",
+          "candidate": "jsx-runtime.js",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./jsx-dev-runtime",
+          "baseline": "jsx-dev-runtime.js",
+          "candidate": "jsx-dev-runtime.js",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "react",
+      "baseline": "18.3.1",
+      "candidate": "19.0.0-rc.1",
+      "phase": "require",
+      "counts": [
+        20,
+        27
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./jsx-runtime",
+          "baseline": "jsx-runtime.js",
+          "candidate": "jsx-runtime.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./jsx-dev-runtime",
+          "baseline": "jsx-dev-runtime.js",
+          "candidate": "jsx-dev-runtime.js",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "react",
+      "baseline": "18.3.1",
+      "candidate": "19.0.0-rc.1",
+      "phase": "types",
+      "counts": [
+        20,
+        27
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "No bundled types",
+          "candidate": "No bundled types",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./jsx-runtime",
+          "baseline": "No bundled types",
+          "candidate": "No bundled types",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./jsx-dev-runtime",
+          "baseline": "No bundled types",
+          "candidate": "No bundled types",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "react",
+      "baseline": "18.3.1",
+      "candidate": "19.0.0-rc.1",
+      "phase": "migration",
+      "counts": [
+        20,
+        27
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./jsx-runtime",
+          "baseline": "jsx-runtime.js",
+          "candidate": "jsx-runtime.js",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./jsx-dev-runtime",
+          "baseline": "jsx-dev-runtime.js",
+          "candidate": "jsx-dev-runtime.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./jsx-runtime",
+          "baseline": "jsx-runtime.js",
+          "candidate": "jsx-runtime.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./jsx-dev-runtime",
+          "baseline": "jsx-dev-runtime.js",
+          "candidate": "jsx-dev-runtime.js",
+          "level": "ok"
+        },
+        {
+          "check": "types · .",
+          "baseline": "No bundled types",
+          "candidate": "No bundled types",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./jsx-runtime",
+          "baseline": "No bundled types",
+          "candidate": "No bundled types",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./jsx-dev-runtime",
+          "baseline": "No bundled types",
+          "candidate": "No bundled types",
+          "level": "ok"
+        },
+        {
+          "check": "migration · New export keys",
+          "baseline": "Undeclared",
+          "candidate": "1 · ./compiler-runtime",
+          "level": "change"
+        }
+      ],
+      "hold": false,
+      "advisory": {
+        "priority": 9,
+        "action": "test",
+        "source": "Tirion"
+      }
+    },
+    {
+      "name": "redux",
+      "baseline": "4.2.1",
+      "candidate": "5.0.0-rc.1",
+      "phase": "import",
+      "counts": [
+        21,
+        28
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "lib/redux.js",
+          "candidate": "dist/redux.mjs",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "redux",
+      "baseline": "4.2.1",
+      "candidate": "5.0.0-rc.1",
+      "phase": "require",
+      "counts": [
+        21,
+        28
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "lib/redux.js",
+          "candidate": "dist/cjs/redux.cjs",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "redux",
+      "baseline": "4.2.1",
+      "candidate": "5.0.0-rc.1",
+      "phase": "types",
+      "counts": [
+        21,
+        28
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "index.d.ts",
+          "candidate": "dist/redux.d.ts",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "redux",
+      "baseline": "4.2.1",
+      "candidate": "5.0.0-rc.1",
+      "phase": "migration",
+      "counts": [
+        21,
+        28
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "lib/redux.js",
+          "candidate": "dist/redux.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · .",
+          "baseline": "lib/redux.js",
+          "candidate": "dist/cjs/redux.cjs",
+          "level": "change"
+        },
+        {
+          "check": "types · .",
+          "baseline": "index.d.ts",
+          "candidate": "dist/redux.d.ts",
+          "level": "change"
+        },
+        {
+          "check": "migration · New export keys",
+          "baseline": "Undeclared",
+          "candidate": "2 · ./package.json, .",
+          "level": "change"
+        }
+      ],
+      "hold": false,
+      "advisory": {
+        "priority": 0,
+        "action": "test",
+        "source": "Tirion"
+      }
+    },
+    {
+      "name": "vue",
+      "baseline": "3.5.22",
+      "candidate": "3.6.0-rc.20",
+      "phase": "import",
+      "counts": [
+        37,
+        39
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.mjs",
+          "candidate": "index.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./server-renderer",
+          "baseline": "server-renderer/index.mjs",
+          "candidate": "server-renderer/index.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./compiler-sfc",
+          "baseline": "compiler-sfc/index.mjs",
+          "candidate": "compiler-sfc/index.mjs",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "vue",
+      "baseline": "3.5.22",
+      "candidate": "3.6.0-rc.20",
+      "phase": "require",
+      "counts": [
+        37,
+        39
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./server-renderer",
+          "baseline": "server-renderer/index.js",
+          "candidate": "server-renderer/index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./compiler-sfc",
+          "baseline": "compiler-sfc/index.js",
+          "candidate": "compiler-sfc/index.js",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "vue",
+      "baseline": "3.5.22",
+      "candidate": "3.6.0-rc.20",
+      "phase": "types",
+      "counts": [
+        37,
+        39
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "dist/vue.d.mts",
+          "candidate": "dist/vue.d.mts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./server-renderer",
+          "baseline": "server-renderer/index.d.mts",
+          "candidate": "server-renderer/index.d.mts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./compiler-sfc",
+          "baseline": "compiler-sfc/index.d.mts",
+          "candidate": "compiler-sfc/index.d.mts",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "vue",
+      "baseline": "3.5.22",
+      "candidate": "3.6.0-rc.20",
+      "phase": "migration",
+      "counts": [
+        37,
+        39
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.mjs",
+          "candidate": "index.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./server-renderer",
+          "baseline": "server-renderer/index.mjs",
+          "candidate": "server-renderer/index.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./compiler-sfc",
+          "baseline": "compiler-sfc/index.mjs",
+          "candidate": "compiler-sfc/index.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./server-renderer",
+          "baseline": "server-renderer/index.js",
+          "candidate": "server-renderer/index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./compiler-sfc",
+          "baseline": "compiler-sfc/index.js",
+          "candidate": "compiler-sfc/index.js",
+          "level": "ok"
+        },
+        {
+          "check": "types · .",
+          "baseline": "dist/vue.d.mts",
+          "candidate": "dist/vue.d.mts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./server-renderer",
+          "baseline": "server-renderer/index.d.mts",
+          "candidate": "server-renderer/index.d.mts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./compiler-sfc",
+          "baseline": "compiler-sfc/index.d.mts",
+          "candidate": "compiler-sfc/index.d.mts",
+          "level": "ok"
+        },
+        {
+          "check": "migration · Manifest requirements",
+          "baseline": "Compared",
+          "candidate": "Unchanged",
+          "level": "ok"
+        }
+      ],
+      "hold": false,
+      "advisory": {
+        "priority": 0,
+        "action": "test",
+        "source": "Tirion"
+      }
+    },
+    {
+      "name": "preact",
+      "baseline": "10.26.4",
+      "candidate": "11.0.0-rc.2",
+      "phase": "import",
+      "counts": [
+        134,
+        88
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "dist/preact.mjs",
+          "candidate": "dist/preact.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./hooks",
+          "baseline": "hooks/dist/hooks.mjs",
+          "candidate": "hooks/dist/hooks.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./compat",
+          "baseline": "compat/dist/compat.mjs",
+          "candidate": "compat/dist/compat.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./jsx-runtime",
+          "baseline": "jsx-runtime/dist/jsxRuntime.mjs",
+          "candidate": "jsx-runtime/dist/jsxRuntime.mjs",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "preact",
+      "baseline": "10.26.4",
+      "candidate": "11.0.0-rc.2",
+      "phase": "require",
+      "counts": [
+        134,
+        88
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "dist/preact.js",
+          "candidate": "dist/preact.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · ./hooks",
+          "baseline": "hooks/dist/hooks.js",
+          "candidate": "hooks/dist/hooks.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · ./compat",
+          "baseline": "compat/dist/compat.js",
+          "candidate": "compat/dist/compat.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · ./jsx-runtime",
+          "baseline": "jsx-runtime/dist/jsxRuntime.js",
+          "candidate": "jsx-runtime/dist/jsxRuntime.mjs",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "preact",
+      "baseline": "10.26.4",
+      "candidate": "11.0.0-rc.2",
+      "phase": "types",
+      "counts": [
+        134,
+        88
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "src/index.d.ts",
+          "candidate": "src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./hooks",
+          "baseline": "hooks/src/index.d.ts",
+          "candidate": "hooks/src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./compat",
+          "baseline": "compat/src/index.d.ts",
+          "candidate": "compat/src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./jsx-runtime",
+          "baseline": "jsx-runtime/src/index.d.ts",
+          "candidate": "jsx-runtime/src/index.d.ts",
+          "level": "ok"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "preact",
+      "baseline": "10.26.4",
+      "candidate": "11.0.0-rc.2",
+      "phase": "migration",
+      "counts": [
+        134,
+        88
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "dist/preact.mjs",
+          "candidate": "dist/preact.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./hooks",
+          "baseline": "hooks/dist/hooks.mjs",
+          "candidate": "hooks/dist/hooks.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./compat",
+          "baseline": "compat/dist/compat.mjs",
+          "candidate": "compat/dist/compat.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "import · ./jsx-runtime",
+          "baseline": "jsx-runtime/dist/jsxRuntime.mjs",
+          "candidate": "jsx-runtime/dist/jsxRuntime.mjs",
+          "level": "ok"
+        },
+        {
+          "check": "require · .",
+          "baseline": "dist/preact.js",
+          "candidate": "dist/preact.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · ./hooks",
+          "baseline": "hooks/dist/hooks.js",
+          "candidate": "hooks/dist/hooks.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · ./compat",
+          "baseline": "compat/dist/compat.js",
+          "candidate": "compat/dist/compat.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · ./jsx-runtime",
+          "baseline": "jsx-runtime/dist/jsxRuntime.js",
+          "candidate": "jsx-runtime/dist/jsxRuntime.mjs",
+          "level": "change"
+        },
+        {
+          "check": "types · .",
+          "baseline": "src/index.d.ts",
+          "candidate": "src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./hooks",
+          "baseline": "hooks/src/index.d.ts",
+          "candidate": "hooks/src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./compat",
+          "baseline": "compat/src/index.d.ts",
+          "candidate": "compat/src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "types · ./jsx-runtime",
+          "baseline": "jsx-runtime/src/index.d.ts",
+          "candidate": "jsx-runtime/src/index.d.ts",
+          "level": "ok"
+        },
+        {
+          "check": "migration · peer-dependency-change:preact-render-to-string",
+          "baseline": "missing",
+          "candidate": ">=6.7.0",
+          "level": "review"
+        },
+        {
+          "check": "migration · New export keys",
+          "baseline": "Undeclared",
+          "candidate": "2 · ./compat/test-utils, ./compat/server.browser",
+          "level": "change"
+        }
+      ],
+      "hold": true,
+      "advisory": {
+        "priority": 13,
+        "action": "test",
+        "source": "Tirion"
+      }
+    },
+    {
+      "name": "react-redux",
+      "baseline": "8.1.3",
+      "candidate": "9.0.0-rc.0",
+      "phase": "import",
+      "counts": [
+        129,
+        19
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "lib/index.js",
+          "candidate": "dist/react-redux.mjs",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "react-redux",
+      "baseline": "8.1.3",
+      "candidate": "9.0.0-rc.0",
+      "phase": "require",
+      "counts": [
+        129,
+        19
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "lib/index.js",
+          "candidate": "dist/cjs/index.js",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "react-redux",
+      "baseline": "8.1.3",
+      "candidate": "9.0.0-rc.0",
+      "phase": "types",
+      "counts": [
+        129,
+        19
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "es/index.d.ts",
+          "candidate": "dist/react-redux.d.ts",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "react-redux",
+      "baseline": "8.1.3",
+      "candidate": "9.0.0-rc.0",
+      "phase": "migration",
+      "counts": [
+        129,
+        19
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "lib/index.js",
+          "candidate": "dist/react-redux.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · .",
+          "baseline": "lib/index.js",
+          "candidate": "dist/cjs/index.js",
+          "level": "change"
+        },
+        {
+          "check": "types · .",
+          "baseline": "es/index.d.ts",
+          "candidate": "dist/react-redux.d.ts",
+          "level": "change"
+        },
+        {
+          "check": "migration · peer-dependency-change:@types/react",
+          "baseline": "^16.8 || ^17.0 || ^18.0",
+          "candidate": "^18.0",
+          "level": "review"
+        },
+        {
+          "check": "migration · peer-dependency-change:@types/react-dom",
+          "baseline": "^16.8 || ^17.0 || ^18.0",
+          "candidate": "^18.0",
+          "level": "review"
+        },
+        {
+          "check": "migration · peer-dependency-change:react",
+          "baseline": "^16.8 || ^17.0 || ^18.0",
+          "candidate": "^18.0",
+          "level": "review"
+        },
+        {
+          "check": "migration · peer-dependency-change:react-dom",
+          "baseline": "^16.8 || ^17.0 || ^18.0",
+          "candidate": "^18.0",
+          "level": "review"
+        },
+        {
+          "check": "migration · peer-dependency-change:react-native",
+          "baseline": ">=0.59",
+          "candidate": ">=0.71",
+          "level": "review"
+        },
+        {
+          "check": "migration · peer-dependency-change:redux",
+          "baseline": "^4 || ^5.0.0-beta.0",
+          "candidate": "^5.0.0-rc.0",
+          "level": "review"
+        },
+        {
+          "check": "migration · New export keys",
+          "baseline": "Undeclared",
+          "candidate": "3 · ./package.json, ., ./alternate-renderers",
+          "level": "change"
+        }
+      ],
+      "hold": true,
+      "advisory": {
+        "priority": 3,
+        "action": "test",
+        "source": "Tirion"
+      }
+    },
+    {
+      "name": "date-fns",
+      "baseline": "2.30.0",
+      "candidate": "3.0.0-rc.2",
+      "phase": "import",
+      "counts": [
+        5722,
+        4319
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.js",
+          "candidate": "index.mjs",
+          "level": "change"
+        },
+        {
+          "check": "import · ./format",
+          "baseline": "missing",
+          "candidate": "format.mjs",
+          "level": "change"
+        },
+        {
+          "check": "import · ./parseISO",
+          "baseline": "missing",
+          "candidate": "parseISO.mjs",
+          "level": "change"
+        },
+        {
+          "check": "import · ./locale",
+          "baseline": "missing",
+          "candidate": "locale.mjs",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "date-fns",
+      "baseline": "2.30.0",
+      "candidate": "3.0.0-rc.2",
+      "phase": "require",
+      "counts": [
+        5722,
+        4319
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./format",
+          "baseline": "format/index.js",
+          "candidate": "format.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./parseISO",
+          "baseline": "parseISO/index.js",
+          "candidate": "parseISO.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./locale",
+          "baseline": "locale/index.js",
+          "candidate": "locale.js",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "date-fns",
+      "baseline": "2.30.0",
+      "candidate": "3.0.0-rc.2",
+      "phase": "types",
+      "counts": [
+        5722,
+        4319
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "typings.d.ts",
+          "candidate": "index.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "types · ./format",
+          "baseline": "typings.d.ts",
+          "candidate": "format.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "types · ./parseISO",
+          "baseline": "typings.d.ts",
+          "candidate": "parseISO.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "types · ./locale",
+          "baseline": "typings.d.ts",
+          "candidate": "locale.d.mts",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "date-fns",
+      "baseline": "2.30.0",
+      "candidate": "3.0.0-rc.2",
+      "phase": "migration",
+      "counts": [
+        5722,
+        4319
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.js",
+          "candidate": "index.mjs",
+          "level": "change"
+        },
+        {
+          "check": "import · ./format",
+          "baseline": "missing",
+          "candidate": "format.mjs",
+          "level": "change"
+        },
+        {
+          "check": "import · ./parseISO",
+          "baseline": "missing",
+          "candidate": "parseISO.mjs",
+          "level": "change"
+        },
+        {
+          "check": "import · ./locale",
+          "baseline": "missing",
+          "candidate": "locale.mjs",
+          "level": "change"
+        },
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "index.js",
+          "level": "ok"
+        },
+        {
+          "check": "require · ./format",
+          "baseline": "format/index.js",
+          "candidate": "format.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./parseISO",
+          "baseline": "parseISO/index.js",
+          "candidate": "parseISO.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./locale",
+          "baseline": "locale/index.js",
+          "candidate": "locale.js",
+          "level": "change"
+        },
+        {
+          "check": "types · .",
+          "baseline": "typings.d.ts",
+          "candidate": "index.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "types · ./format",
+          "baseline": "typings.d.ts",
+          "candidate": "format.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "types · ./parseISO",
+          "baseline": "typings.d.ts",
+          "candidate": "parseISO.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "types · ./locale",
+          "baseline": "typings.d.ts",
+          "candidate": "locale.d.mts",
+          "level": "change"
+        },
+        {
+          "check": "migration · New export keys",
+          "baseline": "Undeclared",
+          "candidate": "598 · ., ./constants, ./locale",
+          "level": "change"
+        },
+        {
+          "check": "migration · engines.node",
+          "baseline": ">=0.11",
+          "candidate": "any",
+          "level": "review"
+        }
+      ],
+      "hold": true,
+      "advisory": {
+        "priority": 13,
+        "action": "test",
+        "source": "Tirion"
+      }
+    },
+    {
+      "name": "rxjs",
+      "baseline": "6.6.7",
+      "candidate": "7.0.0-rc.3",
+      "phase": "import",
+      "counts": [
+        3616,
+        2259
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.js",
+          "candidate": "dist/cjs/index.js",
+          "level": "change"
+        },
+        {
+          "check": "import · ./operators",
+          "baseline": "operators/index.js",
+          "candidate": "dist/cjs/operators/index.js",
+          "level": "change"
+        },
+        {
+          "check": "import · ./ajax",
+          "baseline": "ajax/index.js",
+          "candidate": "dist/cjs/ajax/index.js",
+          "level": "change"
+        },
+        {
+          "check": "import · ./testing",
+          "baseline": "testing/index.js",
+          "candidate": "dist/cjs/testing/index.js",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "rxjs",
+      "baseline": "6.6.7",
+      "candidate": "7.0.0-rc.3",
+      "phase": "require",
+      "counts": [
+        3616,
+        2259
+      ],
+      "findings": [
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "dist/cjs/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./operators",
+          "baseline": "operators/index.js",
+          "candidate": "dist/cjs/operators/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./ajax",
+          "baseline": "ajax/index.js",
+          "candidate": "dist/cjs/ajax/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./testing",
+          "baseline": "testing/index.js",
+          "candidate": "dist/cjs/testing/index.js",
+          "level": "change"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "name": "rxjs",
+      "baseline": "6.6.7",
+      "candidate": "7.0.0-rc.3",
+      "phase": "types",
+      "counts": [
+        3616,
+        2259
+      ],
+      "findings": [
+        {
+          "check": "types · .",
+          "baseline": "index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "types · ./operators",
+          "baseline": "operators/index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "types · ./ajax",
+          "baseline": "ajax/index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "types · ./testing",
+          "baseline": "testing/index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        }
+      ],
+      "hold": true
+    },
+    {
+      "name": "rxjs",
+      "baseline": "6.6.7",
+      "candidate": "7.0.0-rc.3",
+      "phase": "migration",
+      "counts": [
+        3616,
+        2259
+      ],
+      "findings": [
+        {
+          "check": "import · .",
+          "baseline": "index.js",
+          "candidate": "dist/cjs/index.js",
+          "level": "change"
+        },
+        {
+          "check": "import · ./operators",
+          "baseline": "operators/index.js",
+          "candidate": "dist/cjs/operators/index.js",
+          "level": "change"
+        },
+        {
+          "check": "import · ./ajax",
+          "baseline": "ajax/index.js",
+          "candidate": "dist/cjs/ajax/index.js",
+          "level": "change"
+        },
+        {
+          "check": "import · ./testing",
+          "baseline": "testing/index.js",
+          "candidate": "dist/cjs/testing/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · .",
+          "baseline": "index.js",
+          "candidate": "dist/cjs/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./operators",
+          "baseline": "operators/index.js",
+          "candidate": "dist/cjs/operators/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./ajax",
+          "baseline": "ajax/index.js",
+          "candidate": "dist/cjs/ajax/index.js",
+          "level": "change"
+        },
+        {
+          "check": "require · ./testing",
+          "baseline": "testing/index.js",
+          "candidate": "dist/cjs/testing/index.js",
+          "level": "change"
+        },
+        {
+          "check": "types · .",
+          "baseline": "index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "types · ./operators",
+          "baseline": "operators/index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "types · ./ajax",
+          "baseline": "ajax/index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "types · ./testing",
+          "baseline": "testing/index.d.ts",
+          "candidate": "missing",
+          "level": "review"
+        },
+        {
+          "check": "migration · New export keys",
+          "baseline": "Undeclared",
+          "candidate": "7 · ., ./ajax, ./fetch",
+          "level": "change"
+        }
+      ],
+      "hold": true,
+      "advisory": {
+        "priority": 8,
+        "action": "test",
+        "source": "Tirion"
+      }
+    }
+  ]
+}

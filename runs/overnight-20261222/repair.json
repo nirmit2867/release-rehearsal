@@ -1,0 +1,27 @@
+{
+  "fingerprint": "cd6116b0a52320880d5bb054874f43b5edb2b635b5f9871f0c945b86cc86c02a",
+  "before": {
+    "files": [
+      "dist/index.js",
+      "package.json"
+    ],
+    "integrity": "sha512-cFD6L/7WnNn/bonbGyvz/mcKwDu+ZnK3OLcTwtZ7E6FLlQyq6x20fgD52qVH//Nt8xA5vGdaAXH5DN748mt64g==",
+    "ok": false,
+    "exit": 1,
+    "detail": "ERR_MODULE_NOT_FOUND · Cannot load exported module"
+  },
+  "after": {
+    "files": [
+      "dist/format.js",
+      "dist/index.js",
+      "package.json"
+    ],
+    "integrity": "sha512-PYQBw9BH6iXELb7KnjxX4Z75olx5Kil1qWNeOW9HVYzbwM3SR1P6WsrxXyofwjbucOFFUsKByE+WcMdSQZqMrQ==",
+    "ok": true,
+    "exit": 0,
+    "detail": "Consumer passed: 6h 20m"
+  },
+  "pr": "https://github.com/nirmit2867/release-rehearsal/pull/1",
+  "head": "d737ce427fdd7d3e2cbd64fa840f2fabf8b19470",
+  "gate": "passed"
+}
